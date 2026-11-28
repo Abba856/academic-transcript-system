@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="icon" type="image/svg+xml" href="assets/images/logo.png">
 </head>
+
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col justify-between">
 
   <!-- Header Banner -->
@@ -35,6 +36,7 @@
 
     <!-- Hero / Information Card -->
     <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 mb-8 text-center">
+
       <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto mb-4">
         <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
       </div>
@@ -75,9 +77,7 @@
     </div>
 
     <!-- Results Display Container -->
-    <div id="verification-result-container" class="hidden">
-      <!-- Injected dynamically by JavaScript below -->
-    </div>
+    <div id="verification-result-container" class="hidden"></div>
 
     <!-- Security & Fraud Advisory Note -->
     <div class="bg-blue-50/70 border border-blue-200 rounded-2xl p-5 text-xs text-blue-900 flex items-start space-x-3 mt-8">
@@ -164,65 +164,79 @@
                     <h3 class="text-lg font-black text-white">VERIFIED OFFICIAL TRANSCRIPT</h3>
                   </div>
                 </div>
-                <div class="text-right">
-                  <span class="px-3 py-1 bg-emerald-700 rounded-full text-xs font-bold font-mono text-emerald-100 border border-emerald-500">
-                    STATUS: GENUINE &amp; VALID
-                  </span>
-                </div>
-              </div>
 
-              <!-- Details Grid -->
-              <div class="p-6 sm:p-8">
-                <div class="flex flex-col md:flex-row items-start justify-between gap-6 border-b border-slate-100 pb-6 mb-6">
-                  <div class="space-y-1">
-                    <span class="text-xs text-slate-400 uppercase font-bold tracking-wider">Student Full Name</span>
-                    <h4 class="text-xl font-bold text-slate-900">${t.studentName}</h4>
-                    <span class="inline-block font-mono text-sm font-bold text-blue-900 bg-blue-50 px-2.5 py-0.5 rounded border border-blue-200">
-                      ${t.matricNumber}
+                <!-- Details Grid -->
+                <div class="p-6 sm:p-8">
+                  <div class="flex flex-col md:flex-row items-start justify-between gap-6 border-b border-slate-100 pb-6 mb-6">
+                    <div class="space-y-1">
+                      <span class="text-xs text-slate-400 uppercase font-bold tracking-wider">Student Full Name</span>
+                      <h4 class="text-xl font-bold text-slate-900">${t.studentName}</h4>
+                      <span class="inline-block font-mono text-sm font-bold text-blue-900 bg-blue-50 px-2.5 py-0.5 rounded border border-blue-200">
+                        ${t.matricNumber}
+                      </span>
+                    </div>
+                    <div class="text-right shrink-0">
+                      <img src="assets/images/seal.svg" alt="Official Seal" class="w-24 h-24 mx-auto drop-shadow-sm">
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                    <div class="p-3 bg-slate-50 rounded-xl">
+                      <span class="text-xs text-slate-400 block font-semibold">Awarding Institution</span>
+                      <span class="font-bold text-slate-900">${t.institution || 'Kano State Polytechnic'}</span>
+                    </div>
+                    <div class="p-3 bg-slate-50 rounded-xl">
+                      <span class="text-xs text-slate-400 block font-semibold">Department</span>
+                      <span class="font-bold text-slate-900">${t.department}</span>
+                    </div>
+                    <div class="p-3 bg-slate-50 rounded-xl">
+                      <span class="text-xs text-slate-400 block font-semibold">Academic Programme</span>
+                      <span class="font-bold text-slate-900">${t.programme}</span>
+                    </div>
+                    <div class="p-3 bg-slate-50 rounded-xl">
+                      <span class="text-xs text-slate-400 block font-semibold">Transcript Reference Number</span>
+                      <span class="font-mono font-bold text-slate-900">${t.referenceNumber}</span>
+                    </div>
+                    <div class="p-3 bg-slate-50 rounded-xl">
+                      <span class="text-xs text-slate-400 block font-semibold">Official Date Issued</span>
+                      <span class="font-semibold text-slate-900">${t.issueDate}</span>
+                    </div>
+                    <div class="p-3 bg-emerald-50 rounded-xl border border-emerald-200">
+                      <span class="text-xs text-emerald-800 block font-semibold">Degree Classification</span>
+                      <span class="font-bold text-emerald-900">${t.classification}</span>
+                    </div>
+                  </div>
+
+                  <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
+                    <span>Authorized by: <strong class="text-slate-700">${t.generatedBy}</strong></span>
+                    <span class="text-emerald-700 font-semibold flex items-center gap-1">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                      Verified with Kano State Polytechnic Academic Records
                     </span>
                   </div>
-                  <div class="text-right shrink-0">
-                    <img src="assets/images/seal.svg" alt="Official Seal" class="w-24 h-24 mx-auto drop-shadow-sm">
-                  </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-                  <div class="p-3 bg-slate-50 rounded-xl">
-                    <span class="text-xs text-slate-400 block font-semibold">Awarding Institution</span>
-                    <span class="font-bold text-slate-900">${t.institution || 'Kano State Polytechnic'}</span>
-                  </div>
-                  <div class="p-3 bg-slate-50 rounded-xl">
-                    <span class="text-xs text-slate-400 block font-semibold">Department</span>
-                    <span class="font-bold text-slate-900">${t.department}</span>
-                  </div>
-                  <div class="p-3 bg-slate-50 rounded-xl">
-                    <span class="text-xs text-slate-400 block font-semibold">Academic Programme</span>
-                    <span class="font-bold text-slate-900">${t.programme}</span>
-                  </div>
-                  <div class="p-3 bg-slate-50 rounded-xl">
-                    <span class="text-xs text-slate-400 block font-semibold">Transcript Reference Number</span>
-                    <span class="font-mono font-bold text-slate-900">${t.referenceNumber}</span>
-                  </div>
-                  <div class="p-3 bg-slate-50 rounded-xl">
-                    <span class="text-xs text-slate-400 block font-semibold">Official Date Issued</span>
-                    <span class="font-semibold text-slate-900">${t.issueDate}</span>
-                  </div>
-                  <div class="p-3 bg-emerald-50 rounded-xl border border-emerald-200">
-                    <span class="text-xs text-emerald-800 block font-semibold">Degree Classification</span>
-                    <span class="font-bold text-emerald-900">${t.classification}</span>
-                  </div>
-                </div>
-
-                <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
-                  <span>Authorized by: <strong class="text-slate-700">${t.generatedBy}</strong></span>
-                  <span class="text-emerald-700 font-semibold flex items-center gap-1">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-                    Verified with Kano State Polytechnic Academic Records
-                  </span>
                 </div>
               </div>
+            `;
+
+          // Render QR code for verified transcript
+          const qrSection = document.createElement('div');
+          qrSection.className = 'mt-8 p-6 bg-slate-50 rounded-2xl border border-slate-200';
+          qrSection.innerHTML = `
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-sm font-medium text-slate-600">QR Code Verification</span>
+              <a href="${t.referenceNumber}" target="_blank" rel="noopener" class="text-emerald-600 text-sm font-medium hover:underline">Download QR SVG</a>
             </div>
+            <canvas id="qr-code-canvas" width="180" height="180" class="mx-auto d-block"></canvas>
+            <p class="text-xs text-slate-500 text-center mt-2">Scan to verify authenticity instantly</p>
           `;
+          resultContainer.appendChild(qrSection);
+
+          // Render the QR code
+          setTimeout(() => {
+            if (window.TranscriptVerificationService) {
+              TranscriptVerificationService.renderQR('qr-code-canvas', '${t.referenceNumber}', { size: 180 });
+            }
+          }, 100);
         } else {
           // Invalid or Revoked
           const isRevoked = res.status === "REVOKED";
